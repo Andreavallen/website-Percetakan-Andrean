@@ -1,0 +1,20 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^php -r \"echo password_hash\\('Pelanggan123!', PASSWORD_DEFAULT\\), PHP_EOL;\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^php -r \"echo password_hash\\('pelanggan123', PASSWORD_DEFAULT\\), PHP_EOL;\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^php -r '\\$hash = \"\\\\\\$2y\\\\\\$10\\\\\\$yDS2XgXtZhDmkHRpMk1ReuPRuzB1iS89FsM7fAwpKOFpz5lEMj6\\.C\"; var_export\\(password_verify\\(\"pelanggan123\", \\$hash\\)\\); echo PHP_EOL;'$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^php -r \"var_export\\(password_verify\\('pelanggan123', '`\\$2y`\\$10`\\$yDS2XgXtZhDmkHRpMk1ReuPRuzB1iS89FsM7fAwpKOFpz5lEMj6\\.C'\\)\\); echo PHP_EOL;\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

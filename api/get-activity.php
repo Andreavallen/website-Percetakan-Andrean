@@ -1,0 +1,3 @@
+<?php
+declare(strict_types=1);
+session_start();header('Content-Type: application/json; charset=utf-8');require_once __DIR__ . '/../config/db.php';if(($_SESSION['role']??'')!=='admin'){http_response_code(403);echo json_encode(['success'=>false]);exit;}$adminOnly=($_GET['admin_only']??'')==='1';$sql=$adminOnly?'SELECT a.id,a.user_name,a.action_text,a.category,a.status,a.created_at FROM activity_logs a JOIN users u ON u.id=a.user_id WHERE u.role=\'admin\' ORDER BY a.created_at DESC LIMIT 100':'SELECT id,user_name,action_text,category,status,created_at FROM activity_logs ORDER BY created_at DESC LIMIT 100';$result=$conn->query($sql);$rows=[];while($row=$result->fetch_assoc())$rows[]=$row;echo json_encode(['success'=>true,'data'=>$rows]);
